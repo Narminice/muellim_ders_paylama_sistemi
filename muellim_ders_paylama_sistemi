@@ -1,0 +1,124 @@
+using System;
+using System.Collections.Generic;
+class Teacher
+{
+    public int id;
+    public string name;
+    public string surname;
+}
+class Course
+{
+    public int id;
+    public string name;
+}
+class Assignment
+{
+    public int teacherId;
+    public int courseId;
+}
+class Program
+{
+    static void Main()
+    {
+        List<Teacher> teachers = new List<Teacher>();
+        List<Course> courses = new List<Course>();
+        List<Assignment> assignments = new List<Assignment>();
+
+        while (true)
+        {
+            Console.WriteLine("\nDers Paylama Sistemi");
+            Console.WriteLine("1. Muellim elave et");
+            Console.WriteLine("2. Ders elave et");
+            Console.WriteLine("3. Ders teyin et");
+            Console.WriteLine("4. Muellimleri goster");
+            Console.WriteLine("5. Dersleri goster");
+            Console.WriteLine("6. Teyinatlari goster");
+            Console.WriteLine("0. Cixis");
+
+            Console.Write("Secim et: ");
+            string secim = Console.ReadLine();
+            if (secim == "1")
+            {
+                Teacher t = new Teacher();
+
+                Console.Write("Id: ");
+                t.id = int.Parse(Console.ReadLine());
+
+                Console.Write("Ad: ");
+                t.name = Console.ReadLine();
+
+                Console.Write("Soyad: ");
+                t.surname = Console.ReadLine();
+
+                teachers.Add(t);
+
+                Console.WriteLine("Muellim elave edildi");
+            }
+            else if (secim == "2")
+            {
+                Course c = new Course();
+
+                Console.Write("Id: ");
+                c.id = int.Parse(Console.ReadLine());
+
+                Console.Write("Ders adi: ");
+                c.name = Console.ReadLine();
+
+                courses.Add(c);
+
+                Console.WriteLine("Ders elave edildi");
+            }
+            else if (secim == "3")
+            {
+                Assignment a = new Assignment();
+
+                Console.Write("Muellim id: ");
+                a.teacherId = int.Parse(Console.ReadLine());
+
+                Console.Write("Ders id: ");
+                a.courseId = int.Parse(Console.ReadLine());
+
+                assignments.Add(a);
+
+                Console.WriteLine("Ders teyin edildi");
+            }
+            else if (secim == "4")
+            {
+                foreach (Teacher t in teachers)
+                {
+                    Console.WriteLine("Id: " + t.id);
+                    Console.WriteLine("Ad: " + t.name);
+                    Console.WriteLine("Soyad: " + t.surname);
+                    Console.WriteLine();
+                }
+            }
+            else if (secim == "5")
+            {
+                foreach (Course c in courses)
+                {
+                    Console.WriteLine("Id: " + c.id);
+                    Console.WriteLine("Ders: " + c.name);
+                    Console.WriteLine();
+                }
+            }
+            else if (secim == "6")
+            {
+                foreach (Assignment a in assignments)
+                {
+                    Console.WriteLine("Muellim Id: " + a.teacherId);
+                    Console.WriteLine("Ders Id: " + a.courseId);
+                    Console.WriteLine();
+                }
+            }
+            else if (secim == "0")
+            {
+                break;
+            }
+
+            else
+            {
+                Console.WriteLine("Yanlis secim");
+            }
+        }
+    }
+}
